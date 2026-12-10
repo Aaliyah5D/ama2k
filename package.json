@@ -1,0 +1,11 @@
+{
+  "name": "ama2k",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ama2K prototype: static web app plus one serverless function for the optional Ama AI chat.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  }
+}

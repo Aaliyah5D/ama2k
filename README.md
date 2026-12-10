@@ -1,105 +1,53 @@
-# Ama2K 💜
+# Ama2K
 
-A safe, anonymous space for young people to **vent, get help and find their people**.
+A fun, anonymous social space for teenagers: watch short clips, chat with friends, join communities, and get support when you need it. This is a clickable prototype. Everything is stored only in the browser.
 
-> **This is a clickable prototype.** All data stays in the visitor's own browser (localStorage).
-> Other members, OTP codes, ID checks, face age checks and expert matching are **simulated**.
-> See "Before a real launch" below.
+## What's inside
 
-## Features in the prototype
-
-| Area | What it does |
+| Tab | What it does |
 |---|---|
-| **Sign up** | First and last name, age, location, optional ID number (with an "I don't have documents" option), strong password with a live meter, emergency contact, OTP second step (SMS or email). Each field has an **i** button that explains why it's needed. |
-| **Secret identity** | "Pick a fake name that does not show who you are", with suggestions. It blocks names containing your real name or long numbers. Emoji avatar (never a photo), interests, personality and bio. The bio is checked for schools, phone numbers, addresses and ID numbers. |
-| **Help Centre** | Prompts for listening, venting, talking to someone or talking to an expert. You pick a topic and get grouped with people going through the same thing. Chats aren't saved and personal info is hidden automatically. |
-| **Vent Hub** | Post your thoughts or feelings, get responses, like posts, and optionally ask a verified expert to contact you privately. Per-post controls for who can see it and who can comment. No reshare button. |
-| **Resource Centre** | Searches experiences, helplines and services. Emergency and anonymous numbers. Map search for police, hospitals, psychologists and social workers near you. Blackmail barrier guide, GRIT (Gender Rights in Tech) card, Stories tab and a **Library** of everything you liked. |
-| **Groups** | Cyberbullying, Extortion & Blackmail, and Family Issues. Only members can see posts. Joining needs an ID or birth certificate plus a face age check. Members can post positive pictures, questions and bonding topics. Moderator tools let you accept requests, remove members and write the rules. |
-| **Friends** | Each person gets a unique code (e.g. `AMA-K7Q2-M4`). You can only search by exact username or code, never by real name. |
-| **Block & report** | Blocking is silent: they're not notified, can't see you and can't contact you. The chat is backed up, and you can download it as evidence. You can unblock in Settings. You can report posts, comments, users and chats. |
-| **Safety** | Hides phone, ID, email, address, school and real names automatically. Blocks threat and blackmail messages. Blurs sensitive images (locked for under-18s). Photos must have no faces (uses the browser's face detector where available). Re-encoding photos strips their location data. Copy, right-click, print and screenshot keys are blocked. The app hides itself when you switch away and watermarks your fake name on screen. |
+| **Feed** | Full-screen short videos. Swipe or tap **Skip** to move on, double-tap or tap the heart to like, comment (personal info hidden automatically). No resharing. |
+| **Chats** | WhatsApp-style chats with friends found by unique code (`AMA-XXXX-XX`) or fake name. **Ama AI** is optional: chat with it on its own, add it to a chat (it only answers messages with `@ama`), or turn it off in Settings. |
+| **Groups** | Fun communities (instant join) and private support groups (cyberbullying, extortion, family). Moderators accept requests, remove members and write rules. No ID needed. |
+| **Support** | Mood check-in, Help Centre (matched with people going through the same thing), Vent Hub, optional expert, helplines, help near you, stories, GRIT. |
+| **Me** | Profile, unique code, library of liked posts, settings and privacy, blocked accounts with chat backups. |
 
-Demo tips: add the friend code `AMA-K7Q2-M4` or the username `SunnyTaco`. In a group, tap 🛡 to see the moderator tools.
+**Get help button**: always on screen. It opens a **panic button** (press and hold for 2 seconds). This offers: call police 10111, alert your emergency contact (with your location), or call 112 and Childline 116.
 
-## Run it on your computer
+**Sign-up** asks only for a fake name, an avatar, your age and any password. Emergency contact, real name (private), location, interests and two-step verification can be added later under **Me → Finish your profile**.
 
-There's no build step. From this folder, run:
+### Safety features
+- Real name, school, phone, ID, email and address are hidden automatically in posts, comments and chats.
+- **Blackmail barrier:** threatening messages ("send pics or I'll leak…") are blocked from being sent.
+- Silent block, a chat backup kept as evidence (downloadable), unblock, and anonymous reports.
+- Sensitive pictures are blurred and locked for under-18s. Photos with faces are refused where the browser supports face detection, and location data is stripped from pictures.
+- Search only works by exact fake name or code, never by real name.
+- Screenshot deterrents: the screen hides when you leave the app, copying and printing are disabled, and there's a watermark in private chats.
 
+## Run it locally
+Open a terminal in this folder:
 ```bash
 python3 -m http.server 8000
 ```
+Then open http://localhost:8000. Ama AI uses offline demo replies locally, unless you run `vercel dev` with an API key (below).
 
-Then open http://localhost:8000.
+## Publish (GitHub + Vercel)
+1. Push this folder to your GitHub repository (or use **Add file → Upload files** on github.com).
+2. Go to https://vercel.com, sign in with GitHub, click **Add New → Project** and import the repository.
+3. Framework preset: **Other**. Leave the build command empty. Click **Deploy**.
+4. **To turn on the real Ama AI:**
+   - Create an API key at https://console.anthropic.com.
+   - In Vercel, go to **Project → Settings → Environment Variables** and add `ANTHROPIC_API_KEY` with your key.
+   - Redeploy.
+5. Every push to GitHub redeploys automatically.
 
----
+`api/chat.js` is a Vercel serverless function that calls Claude through the official Anthropic SDK. The key stays on the server and is never sent to the browser. If no key is set, the app quietly uses offline demo replies.
 
-## 🚀 Publish it: GitHub + Vercel (step by step)
-
-### 1. Put it on GitHub
-1. Create a free account at https://github.com.
-2. Click **+ → New repository**, name it `ama2k`, choose **Public** or **Private**, and **don't** add a README. Click **Create repository**.
-3. In a terminal, from inside the `ama2k` folder, run:
-
-```bash
-git init
-```
-
-```bash
-git add .
-```
-
-```bash
-git commit -m "Ama2K prototype"
-```
-
-```bash
-git branch -M main
-```
-
-```bash
-git remote add origin https://github.com/YOUR-USERNAME/ama2k.git
-```
-
-```bash
-git push -u origin main
-```
-
-*(No terminal? On the new repo page, click **"uploading an existing file"** and drag in every file and folder.)*
-
-### 2. Make it live on Vercel
-1. Go to https://vercel.com and **Sign up with GitHub**.
-2. Click **Add New… → Project** and **Import** the `ama2k` repo.
-3. Framework preset: **Other**. Leave the build command and output directory **empty**.
-4. Click **Deploy**. About 30 seconds later you get a live link like `https://ama2k.vercel.app`.
-5. Every time you `git push`, Vercel updates the site automatically.
-6. Optional: add your own domain under **Project → Settings → Domains**.
-
-`vercel.json` already adds security headers. They stop other sites from embedding Ama2K and block outside scripts.
-
----
-
-## ⚠️ Before a real launch (important for a youth safety app)
-
-1. **Backend and accounts.** Use a real database with authentication, such as Supabase or Firebase. Store only **salted password hashes**, and encrypt private details (name, ID, location, emergency contact).
-2. **OTP.** Send codes through an SMS or email provider such as Twilio, Clickatell or SendGrid.
-3. **Home Affairs ID and face age checks.** These need an approved identity-verification provider that connects to DHA records, plus a face age-estimation service. Collect documents only with consent and delete them after checking.
-4. **Law (POPIA).** Most users are children, so you need **parent or guardian consent** for under-18s, a privacy policy, terms of use and an information officer. Get legal advice.
-5. **Screenshots.** **A website cannot fully block screenshots or screen recording.** The prototype only makes it harder. For real blocking, build a mobile app (React Native, Flutter or Capacitor). Android can block screenshots with `FLAG_SECURE`; iOS can only detect them and warn.
-6. **Moderation and experts.** You need trained human moderators, vetted counsellors (for example, partnering with SADAG, Childline or LifeLine), an escalation plan for anyone at risk, and an automatic nudity filter for images.
-7. **Partners and numbers.** Confirm every helpline number in `js/data.js`. Get permission from **GRIT** before calling them a partner or integrating their services.
-8. **Real-time chat.** Use WebSockets, such as Supabase Realtime or Firebase, to replace the simulated replies.
-
-## Files
-
-```
-index.html        page shell
-css/styles.css    colours and layout
-js/data.js        demo content, helplines, groups
-js/app.js         the app (screens, safety filters, privacy)
-assets/logo.svg   logo / favicon
-vercel.json       security headers for Vercel
-```
-
-### Colour palette
-Night violet `#120D26` · Electric violet `#8B5CF6` · Bubblegum pink `#FF5FA2` · Mint `#2DE2B0` · Sunshine `#FFC94D` · Sky `#4CC9F0`
+## Prototype limits (before a real launch)
+- No real backend: accounts, friends, groups and other members are simulated on one device.
+- OTP codes, moderator approval, expert matching and peer replies are simulated.
+- The panic alert opens the phone's SMS app with the message ready. A live app would send it automatically through an SMS service.
+- Web pages can't truly block screenshots. A native app (e.g. Android `FLAG_SECURE`) can.
+- Passwords have no rules, as requested. A live app should still rate-limit logins.
+- Check every helpline number, and agree any GRIT partnership before launch. Users under 18 need guardian consent under POPIA.
+- Feed videos in `media/` are original placeholder clips made for this prototype.
